@@ -1,105 +1,53 @@
-# Task Dashboard
+# تدارک‌یاب | TadarokYab
 
-A task management application that allows users to create, organize, and filter tasks using a modern, responsive UI built with React.
+**فرصت را پیدا کن؛ هوشمندانه اقدام کن.**
 
-> **Note:** This application is intended for demonstration purposes only and is not meant for production use.
+تدارک‌یاب در مسیر تبدیل‌شدن به دستیار هوشمند کسب‌وکارها برای کشف، ارزیابی و پیگیری فرصت‌های تجاری است؛ از مناقصه و مزایده تا نیاز بازار و تأمین کالا و خدمات.
 
-## Features
+> وضعیت فعلی: این مخزن شامل پوسته رابط کاربری و مستندات پایه محصول است. سرویس‌های داده زنده، احراز هویت، پرداخت، تحلیل اسناد سمت سرور، CRM و موتور RAG هنوز پیاده‌سازی نشده‌اند. صفحه فعلی، نمونه معرفی محصول است و نباید قابلیت‌های آینده را به‌عنوان سرویس عملیاتی معرفی کند.
 
-- **Task Management**: Create, complete, and delete tasks
-- **Task Tags**: Organize tasks with customizable tags
-- **Task Lists**: Create multiple lists with custom filters
-- **List Filters**: Filter tasks by tags or completion status
-- **Animations**: Smooth transitions and animations using Framer Motion
-- **Responsive Design**: Works on desktop and mobile devices
+## دامنه محصول
+- رصد و هشدار فرصت‌ها بر اساس پروفایل شرکت
+- تحلیل اسناد و استخراج شروط، مدارک، تضامین و مهلت‌ها
+- ارزیابی اقتصادی و ریسک فرصت
+- خدمات کارشناسی انسانی در کنار تحلیل AI
+- رادار تقاضا و شکاف عرضه/تقاضا در فازهای بعد
 
-## Technology Stack
+## معماری پیشنهادی
+در شروع، Modular Monolith با جداسازی دامنه‌ها:
+- Identity & Tenancy
+- Company Profiles
+- Opportunity Ingestion
+- Search & Alerts
+- Document Intelligence
+- Decision & Economics
+- Knowledge/RAG
+- CRM & Human Services
+- Billing & Entitlements
+- Channel Gateway (Web, Telegram; later Eitaa)
 
-- **React**: Modern React with functional components and hooks
-- **Tailwind CSS**: Utility-first CSS framework for styling
-- **Framer Motion**: Animation library for React
-- **Vite**: Fast, modern build tool and development server
-- **Vitest**: Testing framework compatible with Vite
+پیشنهاد فنی و تصمیم‌های باز در [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) و تعریف محصول در [docs/PRODUCT.md](docs/PRODUCT.md) است.
 
-## Getting Started
+## اجرای فعلی
+نیازمند Node.js 22+ و npm:
+```bash
+npm ci
+npm run dev
+npm test
+npm run build
+```
 
-### Prerequisites
+## اصول غیرقابل مذاکره
+1. فقط داده‌های رسمی، دارای مجوز یا مجاز قراردادی؛ عدم دورزدن CAPTCHA و محدودیت دسترسی.
+2. هر پاسخ تحلیلی باید تا حد امکان به منبع، نسخه و بند سند ارجاع دهد.
+3. جداسازی داده شرکت‌ها و گفتگوهای کاربران (tenant isolation).
+4. مدل زبانی دسترسی SQL آزاد یا مجوز اجرای اقدام مالی/حقوقی ندارد.
+5. هیچ شرکت یا مناقصه‌ای بدون محاسبه هزینه، سرمایه در گردش و ریسک «سودآور» اعلام نمی‌شود.
+6. داده نمایشی هرگز در build یا محیط عملیاتی واقعی فعال نشود.
+7. هر ادعای مربوط به سرویس عملیاتی باید پیش از انتشار با پیاده‌سازی واقعی تطبیق داده شود.
 
-- Node.js (v18+)
-- npm (v10+)
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/task-dashboard.git
-   cd task-dashboard
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm start
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) to view the app
-
-### Available Scripts
-
-- `npm start` - Start the development server
-- `npm start:hydrated` - Start the development server with data hydration enabled
-- `npm run build` - Build for production
-- `npm run build:hydrated` - Build for production with data hydration enabled
-- `npm run build:clean` - Build for production with data hydration explicitly disabled
-- `npm run preview` - Preview the production build locally
-- `npm run preview:hydrated` - Preview the production build with data hydration enabled
-- `npm test` - Run tests with Vitest
-
-### Data Hydration
-
-The application supports pre-populating the app with sample data through an optional hydration process:
-
-- Sample data is defined in `src/data/initialData.json`
-- Hydration can be enabled/disabled using the `VITE_ENABLE_DATA_HYDRATION` environment variable
-- Use the convenience scripts for development with hydration:
-  - `npm run start:hydrated` - Development with sample data
-  - `npm run build:hydrated` - Production build with sample data
-  - `npm run build:clean` - Production build without sample data
-- GitHub Actions deployment automatically enables hydration for the production build
-
-## Architecture
-
-### State Management
-
-The application uses React Context for state management:
-
-- **TaskContext**: Manages tasks state and operations (add, toggle, delete)
-- **TagContext**: Manages tags and their relationships with tasks
-- **ListContext**: Manages task lists and filtering logic
-
-### UI Components
-
-The application features several key components:
-- **TaskList**: Renders a list of tasks
-- **TaskItem**: Renders an individual task
-- **TaskBoard**: Manages multiple task lists
-- **TagManager**: Interface for creating and managing tags
-- **GlobalTaskForm**: Form for creating new tasks
-- **ListAddTask**: Form for adding tasks to specific lists
-- **TaskListConfig**: Interface for configuring task lists
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## توسعه و انتشار
+- شاخه اصلی: `main`
+- تغییرات محصول در شاخه‌های feature و از طریق Pull Request
+- تست و build باید پیش از ادغام موفق باشند.
+- انتشار به دامنه واقعی فقط پس از پیکربندی محیط، امنیت، پایگاه داده، پشتیبان‌گیری و بررسی مجوز داده انجام می‌شود.
