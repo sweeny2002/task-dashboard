@@ -32,7 +32,7 @@
 نیازمند Node.js 22+ و npm:
 ```bash
 npm ci
-npm run dev
+npm start
 npm test
 npm run build
 ```
